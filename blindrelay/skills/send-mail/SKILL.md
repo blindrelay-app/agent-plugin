@@ -33,6 +33,8 @@ Sandbox keys: with a key created as Sandbox in the dashboard, the call is the sa
 
 One-click unsubscribe (RFC 8058): add both `List-Unsubscribe` and `List-Unsubscribe-Post: List-Unsubscribe=One-Click` on any mail with an unsubscribe link, with the same signed per-recipient URL as the footer; that URL must accept `POST` with no sign-in, confirmation page or CSRF check (idempotent, 2xx), and a `GET` only shows a confirm button. Leave both off strictly transactional mail (sign-in links, receipts, security alerts) and mandatory notices. Blindrelay passes them through and DKIM-signs them.
 
+Sign-in and verification codes: optionally add `OTP-Token: "<code>"; origin="https://<your app origin>"` (draft-goto-otp-token) so a client that supports it can offer to autofill the code on that origin only. The code stays in the visible body too, since no mail client reads the header yet. Blindrelay DKIM-signs it. Never log or echo the code.
+
 Returns `{ "id": "<uuid>", "status": "queued", "warnings": [] }` (202 Accepted). The envelope id is safe to log; the recipient address and body are **not**.
 
 ## Check the content first

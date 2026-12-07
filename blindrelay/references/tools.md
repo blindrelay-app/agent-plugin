@@ -105,7 +105,7 @@ Endpoint deliveries are a signed `POST` of the raw message (`message/rfc822`, `B
 
 | Tool | Scope | Args | Returns |
 |------|-------|------|---------|
-| `usage` | `read` | — | `{ period, total_count, inbound_count, quota, plan, by_domain[], spend_cap }`; `total_count` includes forwarded inbound mail, `inbound_count` is its share (also per `by_domain[]` row); `spend_cap` is `{ monthly_message_cap, minimum, maximum }`, `null` on Free and unlimited plans |
+| `usage` | `read` | — | `{ period, total_count, inbound_count, smtp_count, smtp_allowance, quota, plan, by_domain[], spend_cap }`; `total_count` includes forwarded inbound mail, `inbound_count` is its share (also per `by_domain[]` row); `smtp_count` is the SMTP-submitted share, `smtp_allowance` its monthly limit (Free 100, else `null`); `spend_cap` is `{ monthly_message_cap, minimum, maximum }`, `null` on Free and unlimited plans |
 | `usage_history` | `read` | — | `UsageHistoryRow[]` (`period`, `domain`, `message_count`, `inbound_count`, `quota`) |
 | `spend_cap_set` | `write` | `monthly_message_cap?` (from `spend_cap.minimum` to `spend_cap.maximum`; omit or null removes it) | `{ monthly_message_cap, minimum, maximum }`; `plan_restricted` on Free and unlimited plans; `admin_required` when the key's creator is not an owner or admin |
 | `delivery_stats` | `read` | `period_hours?`, `domain?`, `egress_key?` | `{ pending, relay_accepted, delivered, failed, failed_breakdown, retention_hours, period_hours, domain?, egress_key?, series_resolution, series[], egress_keys[] }` |
